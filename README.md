@@ -76,6 +76,32 @@ npm.cmd run build
 
 Тесты используют имитацию ответов сервера.
 
+## Автоматические тесты backend
+
+Из папки backend:
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -v
+```
+
+Тесты проверяют health/root endpoints, авторизацию, смену пароля и CRUD мониторов
+с изолированной SQLite-базой данных.
+
+## Нагрузочное тестирование API
+
+При запущенном backend выполните из папки backend:
+
+```powershell
+.\.venv\Scripts\python.exe tests\load_test.py --requests 500 --concurrency 20
+```
+
+Сценарий авторизуется как `admin`, затем отправляет 500 GET-запросов к
+`/monitors/` с заданным уровнем параллельности. Результат содержит количество
+успешных запросов, пропускную способность и статистику задержек.
+
+Зафиксированный локальный прогон доступен в
+[LOAD_TEST_RESULTS.md](backend/LOAD_TEST_RESULTS.md).
+
 ## Проверка безопасности
 
 ```powershell
